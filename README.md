@@ -1,75 +1,154 @@
-# React + TypeScript + Vite
+# M-Control
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**M-Control** est une application Android transformant un smartphone en surface de contrôle MIDI personnalisable.
 
-Currently, two official plugins are available:
+Le projet vise à fournir une interface tactile permettant de contrôler un logiciel de production musicale (DAW), avec une intégration initialement orientée vers **FL Studio**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+L'application est développée avec React et TypeScript, puis intégrée à Android grâce à Capacitor.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fonctionnalités prévues
 
-## Expanding the ESLint configuration
+### Pads
+- Plusieurs dispositions : 8, 12 ou 16 pads.
+- Détection de la vélocité tactile.
+- Configuration des notes MIDI et des canaux.
+- Retour visuel et haptique.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Mixer
+- Synchronisation bidirectionnelle avec le mixer de FL Studio.
+- Reproduction de l'ordre, des noms et des couleurs des pistes.
+- Contrôle du volume, du panoramique, du mute et du solo.
+- Contrôle mono/stéréo.
+- Retour des modifications effectuées directement dans FL Studio.
+- Fader Master permanent.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Jog Wheel
+- Contrôle rotatif tactile.
+- Modes Jog, Scratch et Seek.
+- Sensibilité configurable.
+- Retour visuel et haptique.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Paramètres et configurations
+- Paramètres MIDI et haptiques.
+- Réglages de sensibilité.
+- Personnalisation des contrôles.
+- Sauvegarde des configurations et préférences.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## Stack technique
+
+| Technologie | Utilisation |
+|---|---|
+| React | Interface utilisateur |
+| TypeScript | Typage et logique applicative |
+| Vite | Environnement de développement et build |
+| CSS Modules | Styles isolés par composant |
+| Lucide React | Icônes |
+| Capacitor | Intégration Android |
+| Kotlin | Modules Android natifs si nécessaires |
+
+### Architecture technique
+
+L'interface est développée en React, HTML et CSS. Capacitor permet de l'intégrer dans une application Android.
+
+Les fonctionnalités nécessitant un accès natif au matériel, notamment le MIDI USB et les vibrations haptiques, pourront être prises en charge par des modules Kotlin.
+
+Cette séparation permet de conserver une interface facile à maintenir tout en gardant un accès aux fonctionnalités Android de bas niveau.
+
+---
+
+## Organisation du projet
+
+```text
+src/
+├── app/                  # Application et navigation
+├── features/
+│   ├── pads/             # Surface de pads
+│   ├── mixer/            # Surface de mixage
+│   ├── jog-wheel/        # Jog Wheel
+│   └── settings/         # Paramètres
+├── platform/
+│   ├── midi/             # Communication MIDI
+│   ├── haptics/          # Retour haptique
+│   └── storage/          # Stockage local
+├── shared/
+│   └── components/       # Composants partagés
+├── styles/               # Styles globaux et tokens
+├── types/                # Types TypeScript
+└── utils/                # Fonctions utilitaires
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Les fonctionnalités sont organisées par domaine. Les accès au matériel et aux services Android sont isolés dans `platform/` afin de limiter les dépendances entre l'interface et les modules natifs.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Environnement de développement
 
+### Prérequis
+
+- Node.js
+- npm
+- Java JDK 21
+- Android Studio et Android SDK
+- Visual Studio Code
+- Un appareil Android compatible pour les tests
+
+### Installation
+
+```bash
+npm install
 ```
+
+### Commandes
+
+```bash
+# Serveur de développement
+npm run dev
+
+# Vérification TypeScript et build de production
+npm run build
+
+# Analyse ESLint
+npm run lint
+
+# Prévisualisation du build
+npm run preview
+```
+
+---
+
+## Décisions techniques importantes
+
+- **React plutôt que Flutter :** l'interface est construite avec des composants React et du CSS, pour conserver une séparation claire entre structure, logique et présentation.
+- **Capacitor :** permet de réutiliser cette interface web dans une application Android et de communiquer avec les fonctionnalités natives.
+- **Kotlin :** réservé aux fonctionnalités qui nécessitent un accès Android natif, plutôt que de déplacer toute la logique de l'application en Kotlin.
+- **CSS Modules :** évite la pollution globale des styles et facilite la maintenance des composants.
+- **Architecture modulaire :** chaque surface de contrôle est indépendante, tandis que les services matériels sont centralisés.
+
+Ces choix pourront être réévalués après les premiers tests sur l'appareil Android cible, notamment pour les performances et la communication MIDI.
+
+---
+
+## État du projet
+
+**Phase actuelle : Initialisation**
+
+- [x] Dépôt GitHub créé
+- [x] Projet React + TypeScript + Vite initialisé
+- [x] Lucide React installé
+- [x] Structure initiale des dossiers créée
+- [ ] Documentation du projet
+- [ ] Interface de navigation
+- [ ] Intégration Capacitor
+- [ ] Communication MIDI
+- [ ] Modules haptiques
+- [ ] Synchronisation avec FL Studio
+
+---
+
+## Dépôt
+
+[GitHub - darkskullz9/m-control](https://github.com/darkskullz9/m-control)

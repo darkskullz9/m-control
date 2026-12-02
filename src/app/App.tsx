@@ -2,6 +2,9 @@ import {useState} from 'react';
 
 import Sidebar from './components/Sidebar/Sidebar';
 import Pads from './pages/Pads/Pads';
+import Mixer from './pages/Mixer/Mixer';
+import JogWheel from './pages/JogWheel/JogWheel';
+import Settings from './pages/Settings/Settings';
 
 import styles from './App.module.css';
 
@@ -19,9 +22,9 @@ function App() {
 
 			<main className={styles.main}>
 				{activePage === "pads" && <Pads />}
-				{activePage === "mixer" && <div><h1>Mixer</h1></div>}
-				{activePage === "jog-wheel" && <div><h1>Jog Wheel</h1></div>}
-				{activePage === "settings" && <div><h1>Settings</h1></div>}
+				{activePage === "mixer" && <Mixer />}
+				{activePage === "jog-wheel" && <JogWheel />}
+				{activePage === "settings" && <Settings />}
 			</main>
 		</div>
 	);

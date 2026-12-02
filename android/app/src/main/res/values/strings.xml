@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">M-Control</string>
+    <string name="title_activity_main">M-Control</string>
+    <string name="package_name">com.darkskullz9.mcontrol</string>
+    <string name="custom_url_scheme">com.darkskullz9.mcontrol</string>
+</resources>

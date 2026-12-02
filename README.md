@@ -68,12 +68,14 @@ Cette séparation permet de conserver une interface facile à maintenir tout en 
 
 ```text
 src/
-├── app/                  # Application et navigation
+├── app/
+│   ├── components/       # Composants de l'application
+│   └── pages/            # Pages et surfaces de contrôle
 ├── features/
-│   ├── pads/             # Surface de pads
-│   ├── mixer/            # Surface de mixage
-│   ├── jog-wheel/        # Jog Wheel
-│   └── settings/         # Paramètres
+│   ├── pads/             # Logique métier des pads
+│   ├── mixer/            # Logique métier du mixer
+│   ├── jog-wheel/        # Logique métier du Jog Wheel
+│   └── settings/         # Logique des paramètres
 ├── platform/
 │   ├── midi/             # Communication MIDI
 │   ├── haptics/          # Retour haptique
@@ -122,15 +124,34 @@ npm run lint
 npm run preview
 ```
 
+### Compilation Android
+
+Après avoir généré le build Web :
+
+```bash
+npx cap sync android
+```
+
+Pour installer la version de développement sur un appareil Android connecté :
+
+```powershell
+cd android
+.\gradlew.bat :app:installDebug
+```
+
+Java JDK 21 doit être accessible dans l'environnement système via `JAVA_HOME`.
+
 ---
 
 ## Décisions techniques importantes
 
 - **React plutôt que Flutter :** l'interface est construite avec des composants React et du CSS, pour conserver une séparation claire entre structure, logique et présentation.
-- **Capacitor :** permet de réutiliser cette interface web dans une application Android et de communiquer avec les fonctionnalités natives.
+- **Capacitor :** permet de réutiliser cette interface Web dans une application Android et de communiquer avec les fonctionnalités natives.
 - **Kotlin :** réservé aux fonctionnalités qui nécessitent un accès Android natif, plutôt que de déplacer toute la logique de l'application en Kotlin.
 - **CSS Modules :** évite la pollution globale des styles et facilite la maintenance des composants.
 - **Architecture modulaire :** chaque surface de contrôle est indépendante, tandis que les services matériels sont centralisés.
+- **Affichage Edge-to-Edge :** l'application utilise toute la surface disponible de l'écran, y compris les zones de découpe. Cette configuration repose sur les API Android `WindowInsetsControllerCompat`, `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS` et le paramètre HTML `viewport-fit=cover`.
+- **Plein écran :** les barres système Android sont masquées pour maximiser l'espace utilisable. La découpe physique de la caméra reste naturellement visible.
 
 Ces choix pourront être réévalués après les premiers tests sur l'appareil Android cible, notamment pour les performances et la communication MIDI.
 
@@ -138,15 +159,17 @@ Ces choix pourront être réévalués après les premiers tests sur l'appareil A
 
 ## État du projet
 
-**Phase actuelle : Initialisation**
+**Phase actuelle : Fondations de l'application**
 
 - [x] Dépôt GitHub créé
 - [x] Projet React + TypeScript + Vite initialisé
 - [x] Lucide React installé
 - [x] Structure initiale des dossiers créée
-- [ ] Documentation du projet
-- [ ] Interface de navigation
-- [ ] Intégration Capacitor
+- [x] Documentation initiale
+- [x] Interface de navigation
+- [x] Intégration Capacitor
+- [x] Projet Android natif généré
+- [x] Configuration plein écran et Edge-to-Edge
 - [ ] Communication MIDI
 - [ ] Modules haptiques
 - [ ] Synchronisation avec FL Studio

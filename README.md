@@ -11,12 +11,14 @@ L'application est développée avec React et TypeScript, puis intégrée à Andr
 ## Fonctionnalités prévues
 
 ### Pads
+
 - Plusieurs dispositions : 8, 12 ou 16 pads.
 - Détection de la vélocité tactile.
 - Configuration des notes MIDI et des canaux.
 - Retour visuel et haptique.
 
 ### Mixer
+
 - Synchronisation bidirectionnelle avec le mixer de FL Studio.
 - Reproduction de l'ordre, des noms et des couleurs des pistes.
 - Contrôle du volume, du panoramique, du mute et du solo.
@@ -25,12 +27,14 @@ L'application est développée avec React et TypeScript, puis intégrée à Andr
 - Fader Master permanent.
 
 ### Jog Wheel
+
 - Contrôle rotatif tactile.
 - Modes Jog, Scratch et Seek.
 - Sensibilité configurable.
 - Retour visuel et haptique.
 
 ### Paramètres et configurations
+
 - Paramètres MIDI et haptiques.
 - Réglages de sensibilité.
 - Personnalisation des contrôles.
@@ -41,7 +45,7 @@ L'application est développée avec React et TypeScript, puis intégrée à Andr
 ## Stack technique
 
 | Technologie | Utilisation |
-|---|---|
+| --- | --- |
 | React | Interface utilisateur |
 | TypeScript | Typage et logique applicative |
 | Vite | Environnement de développement et build |

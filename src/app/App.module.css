@@ -1,0 +1,21 @@
+.app {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--color-bg);
+}
+
+/* Main content */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    overflow: auto;
+}
+
+.main h1 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}

@@ -8,12 +8,15 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import com.darkskullz9.mcontrol.midi.MidiPlugin;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(MidiPlugin.class);
+
         super.onCreate(savedInstanceState);
 
         EdgeToEdge.enable(this);
